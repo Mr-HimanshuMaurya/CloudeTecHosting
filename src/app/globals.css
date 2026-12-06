@@ -1,0 +1,181 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Change brand colors / fonts / motion curves here — everything else follows.
+   ========================================================================== */
+@theme {
+  /* Typography */
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Palette */
+  --color-ink: #0b1d31; /* deep night navy — text + dark surfaces */
+  --color-ink-soft: #435870; /* secondary text on light */
+  --color-deep: #0f3250; /* mid navy — gradients, hover on dark */
+  --color-azure: #1f6bb8; /* accent on light surfaces (AA on white) */
+  --color-sky: #6cbbf5; /* accent on dark surfaces */
+  --color-mist: #edf3f9; /* soft sky-white background */
+  --color-line: #d6e2ee; /* hairlines on light */
+  --color-signal: #22c58b; /* "operational" status green */
+
+  /* Motion curves (Emil Kowalski): CSS defaults are too weak */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Ambient animations — transform/opacity only, compositor-friendly */
+  --animate-drift-a: drift-a 38s ease-in-out infinite alternate;
+  --animate-drift-b: drift-b 46s ease-in-out infinite alternate;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-rise: rise 0.8s var(--ease-out) both;
+  --animate-scroll-hint: scroll-hint 2.4s var(--ease-in-out) infinite;
+  --animate-word-up: word-up 0.9s var(--ease-out) both;
+  --animate-bar-in: bar-in 0.6s var(--ease-out) both;
+
+  @keyframes word-up {
+    from {
+      transform: translate3d(0, 110%, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes bar-in {
+    from {
+      transform: scaleY(0.15);
+      opacity: 0;
+    }
+    to {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes drift-a {
+    from {
+      transform: translate3d(-4%, -2%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(6%, 4%, 0) scale(1.08);
+    }
+  }
+  @keyframes drift-b {
+    from {
+      transform: translate3d(5%, 3%, 0) scale(1.05);
+    }
+    to {
+      transform: translate3d(-6%, -3%, 0) scale(1);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -8px, 0);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes scroll-hint {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Floating navbar must never cover a focused field or an #anchor target. */
+    scroll-padding-top: 6.5rem;
+  }
+
+  a,
+  button,
+  select,
+  summary,
+  [role="button"] {
+    /* No 300ms double-tap delay; intentional (subtle) tap highlight. */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: color-mix(in oklab, var(--color-sky) 25%, transparent);
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-sky) 45%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Lenis owns smooth scrolling; native smooth-scroll must be off. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
