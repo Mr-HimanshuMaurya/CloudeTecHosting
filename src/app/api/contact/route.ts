@@ -2,19 +2,6 @@ import { NextResponse } from "next/server";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 
-/**
- * POST /api/contact — receives the contact form.
- *
- * Delivery uses Resend (https://resend.com). Set these env vars (see .env.example):
- *   RESEND_API_KEY      required in production
- *   CONTACT_TO_EMAIL    where enquiries go (defaults to site.email)
- *   CONTACT_FROM_EMAIL  verified sender, e.g. "CloudTecHosting <hello@yourdomain.com>"
- *
- * In development with no key set, the message is just logged to the terminal.
- * In production with no key, the form shows an error with email/WhatsApp fallback —
- * we never pretend a message was sent when it wasn't.
- */
-
 const clean = (value: unknown, max: number) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 

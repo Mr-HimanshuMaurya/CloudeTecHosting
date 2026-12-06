@@ -1,6 +1,6 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/brand/logo";
+import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { services } from "@/data/services";
 import { navLinks, site } from "@/data/site";
@@ -14,7 +14,21 @@ export function Footer() {
       <Container className="relative pt-20 pb-10 sm:pt-24">
         <div className="grid gap-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr_1.6fr]">
           <div>
-            <Logo />
+            <Link
+              href="/"
+              aria-label={`${site.name} — home`}
+              className="inline-block"
+            >
+              <Image
+                src="/newfulllogo.png"
+                alt="CloudTech Logo"
+                width={250}
+                height={100}
+                priority
+                className="h-auto w-52 object-contain object-left"
+              />
+            </Link>
+
             <p className="mt-5 max-w-xs text-lg leading-snug text-white/70">
               {site.tagline}
             </p>
@@ -56,13 +70,19 @@ export function Footer() {
             </h3>
             <ul className="mt-5 space-y-3.5">
               <li>
-                <a href={`mailto:${site.email}`} className={`${linkClass} flex items-start gap-3`}>
+                <a
+                  href={`mailto:${site.email}`}
+                  className={`${linkClass} flex items-start gap-3`}
+                >
                   <Mail className="mt-0.5 size-4 shrink-0 text-sky" />
                   <span className="break-words">{site.email}</span>
                 </a>
               </li>
               <li>
-                <a href={site.phoneHref} className={`${linkClass} flex items-center gap-3`}>
+                <a
+                  href={site.phoneHref}
+                  className={`${linkClass} flex items-center gap-3`}
+                >
                   <Phone className="size-4 shrink-0 text-sky" />
                   {site.phone}
                 </a>
